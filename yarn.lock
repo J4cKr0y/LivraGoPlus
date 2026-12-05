@@ -3291,10 +3291,10 @@ convert-source-map@^2.0.0:
   resolved "https://registry.yarnpkg.com/convert-source-map/-/convert-source-map-2.0.0.tgz#4b560f649fc4e918dd0ab75cf4961e8bc882d82a"
   integrity sha512-Kvp459HrV2FEJ1CAsi1Ku+MY3kasH19TFykTz2xWmMeq6bk2NU3XXvfJ+Q61m0xktWwt+1HSYf3JZsTms3aRJg==
 
-convex@^1.36.1:
-  version "1.49.0"
-  resolved "https://registry.yarnpkg.com/convex/-/convex-1.49.0.tgz#51ed3895b337d329547e9bc38c7bafbafff6837f"
-  integrity sha512-mkr9oXF8/arkCI1kvYyGytWd62oVXNABh4uwLeI4UQVN6Zuudm4DlmSzNUJKF63djk6f/uUXC+6ffuVSkPLvzA==
+convex@^1.50.0:
+  version "1.50.0"
+  resolved "https://registry.yarnpkg.com/convex/-/convex-1.50.0.tgz#f32fdb7ffaf48e6723bc10a769707ddf4c1c9d3f"
+  integrity sha512-WzzCad5hyzU4zzW0ChyUGB3Mil4LgRYMYii9cyQtC24WQnfaRgkZB0IKyhIIgRm1a2IXiGJoZnVYYSfttiap3Q==
   dependencies:
     esbuild "0.27.0"
     prettier "^3.0.0"

@@ -55,6 +55,17 @@
     "experiments": {
       "typedRoutes": true,
       "reactCompiler": true
-    }
+    },
+    "extra": {
+      "router": {
+        "asyncRoutes": {
+          "web": true
+        }
+      },
+      "eas": {
+        "projectId": "b2048832-8d9f-4568-9347-3f9f776c0f04"
+      }
+    },
+    "owner": "jacky.royer"
   }
 }
