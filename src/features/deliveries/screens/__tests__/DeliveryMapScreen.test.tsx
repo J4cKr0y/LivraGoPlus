@@ -1,10 +1,9 @@
 import React from 'react';
-import { render, fireEvent, waitFor } from '@testing-library/react-native';
+import { render, screen, fireEvent, waitFor } from '@testing-library/react-native';
 import { DeliveryMapScreen } from '../DeliveryMapScreen';
 import { Alert } from 'react-native';
 import * as ImagePicker from 'expo-image-picker';
 
-// Mocks
 const mockedGoBack = jest.fn();
 jest.mock('@react-navigation/native', () => ({
   useNavigation: () => ({ goBack: mockedGoBack }),
@@ -44,11 +43,9 @@ describe('DeliveryMapScreen', () => {
   it('devrait afficher les détails de la livraison', async () => {
     mockGetById.mockResolvedValueOnce(deliveryData);
 
-    const { getByText } = render(<DeliveryMapScreen />);
+    await render(<DeliveryMapScreen />);
 
-    await waitFor(() => {
-      expect(getByText(/10 Rue de la Paix/i)).toBeTruthy();
-    });
+    expect(await screen.findByText(/10 Rue de la Paix/i)).toBeTruthy();
   });
 
   it('devrait gérer le flux complet de validation', async () => {
@@ -60,9 +57,9 @@ describe('DeliveryMapScreen', () => {
     });
     mockValidateDelivery.mockResolvedValueOnce(undefined);
 
-    const { getByText } = render(<DeliveryMapScreen />);
+    await render(<DeliveryMapScreen />);
 
-    const btn = await waitFor(() => getByText(/VALIDER LA LIVRAISON/i));
+    const btn = await screen.findByText(/VALIDER LA LIVRAISON/i);
     fireEvent.press(btn);
 
     await waitFor(() => {
@@ -72,12 +69,14 @@ describe('DeliveryMapScreen', () => {
   });
 
   it('devrait afficher l’état livré si le statut est DELIVERED', async () => {
-    mockGetById.mockResolvedValueOnce({ ...deliveryData, status: 'DELIVERED', proofOfDeliveryUri: 'uri' });
-
-    const { getByText } = render(<DeliveryMapScreen />);
-
-    await waitFor(() => {
-      expect(getByText(/COLIS LIVRÉ/i)).toBeTruthy();
+    mockGetById.mockResolvedValueOnce({
+      ...deliveryData,
+      status: 'DELIVERED',
+      proofOfDeliveryUri: 'uri',
     });
+
+    await render(<DeliveryMapScreen />);
+
+    expect(await screen.findByText(/COLIS LIVRÉ/i)).toBeTruthy();
   });
 });
